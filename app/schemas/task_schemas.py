@@ -18,3 +18,10 @@ class TaskStatusResponse(BaseModel):
     status: str
     result: dict | None = None
     error: str | None = None
+    progress: str | None = None
+
+
+class AnalyticsRequest(BaseModel):
+    aggregation_type: str
+    params: dict = Field(default_factory=dict)
+    filters: dict = Field(default_factory=dict)
